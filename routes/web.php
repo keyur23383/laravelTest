@@ -19,9 +19,13 @@ Route::get('/', function () {
 });
 
 
-Route::get('contacts', [ContactsController::class, 'index'])->name('contacts.index');
-Route::get('contacts/create', [ContactsController::class, 'create'])->name('contacts.create');
-Route::get('contacts/edit', [ContactsController::class, 'edit'])->name('contacts.edit');
-Route::delete('contacts/delete/{contact_id}', [ContactsController::class, 'destroy'])->name('contacts.destroy');
-Route::post('contacts/store', [ContactsController::class, 'store'])->name('contacts.store');
-Route::post('contacts/contact-import-xml', [ContactsController::class, 'contactimportXml'])->name('contacts.contactimportXml');
+Route::group(['prefix' => 'contacts/'], function () {
+    Route::get('index', [ContactsController::class, 'index'])->name('contacts.index');
+    Route::get('create', [ContactsController::class, 'create'])->name('contacts.create');
+    Route::get('edit', [ContactsController::class, 'edit'])->name('contacts.edit');
+    Route::delete('delete/{contact_id}', [ContactsController::class, 'destroy'])->name('contacts.destroy');
+    Route::post('store', [ContactsController::class, 'store'])->name('contacts.store');
+    Route::post('contact-import-xml', [ContactsController::class, 'contactimportXml'])->name('contacts.contactimportXml');
+});
+
+
